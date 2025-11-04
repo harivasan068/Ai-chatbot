@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIT AI Helpdesk</title>
+    <link rel="icon" href="img/rit logo.webp">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <div class="page-header">
+        <div class="back-button">
+            <button onclick="goBack()">← Back to Home</button>
+        </div>
+        <div class="header-content">
+            <img src="img/rit-logo-new.png" alt="RIT Logo" class="header-logo">
+            <div class="header-text">
+                <h1>RIT AI Helpdesk</h1>
+                <p>Ask me anything about Rajalakshmi Institute of Technology</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-chatbot" id="floating-chatbot">
+        <div class="chat-header">
+            <div class="chat-title">
+                <h3>RIT AI Helpdesk</h3>
+                <p>Ask me anything about RIT</p>
+            </div>
+            <button class="toggle-chat" id="toggle-chat">−</button>
+        </div>
+        
+        <div class="chat-container" id="chat-container">
+            <div class="chat-box" id="chat-box"></div>
+            <div class="user-input">
+                <input type="text" id="user-input" placeholder="Type your question...">
+                <button id="send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="suggested-questions">
+        <h3>Quick Questions You Can Ask:</h3>
+        <div class="question-chips">
+            <div class="chip" onclick="askQuestion('What programs does RIT offer?')">Academic Programs</div>
+            <div class="chip" onclick="askQuestion('How is the placement at RIT?')">Placements</div>
+            <div class="chip" onclick="askQuestion('Tell me about campus life')">Campus Life</div>
+            <div class="chip" onclick="askQuestion('What sports facilities are available?')">Sports Facilities</div>
+            <div class="chip" onclick="askQuestion('How to contact RIT?')">Contact Information</div>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+    <script>
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+        
+        function askQuestion(question) {
+            document.getElementById('user-input').value = question;
+            document.getElementById('send-btn').click();
+        }
+    </script>
+</body>
+</html>

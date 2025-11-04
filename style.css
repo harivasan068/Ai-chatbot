@@ -1,0 +1,356 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #003566 0%, #0077b6 50%, #00b4d8 100%);
+    min-height: 100vh;
+    color: #333;
+    padding: 20px;
+}
+
+.floating-logo {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 10px 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 90%;
+    transition: all 0.3s ease;
+}
+
+.floating-logo:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.logo-img {
+    height: 60px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.logo-text {
+    text-align: center;
+}
+
+.logo-text h1 {
+    color: #003566;
+    font-size: 22px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.logo-text p {
+    color: #0077b6;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Floating Chatbot Styles */
+.floating-chatbot {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 380px;
+    height: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.floating-chatbot.minimized {
+    height: 70px;
+}
+
+.floating-chatbot.minimized .chat-container {
+    display: none;
+}
+
+.chat-header {
+    background: #003566;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-title h3 {
+    font-size: 18px;
+    margin-bottom: 3px;
+}
+
+.chat-title p {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.toggle-chat {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.toggle-chat:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #f8fbff;
+}
+
+.message {
+    max-width: 85%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.bot-message {
+    background: #e6f2ff;
+    color: #003566;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    border: 1px solid #d0e5ff;
+}
+
+.user-message {
+    background: #0077b6;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.user-input {
+    display: flex;
+    padding: 15px;
+    background: #e6f2ff;
+    border-top: 1px solid #d0e5ff;
+    gap: 10px;
+}
+
+.user-input input {
+    flex-grow: 1;
+    border: none;
+    background: white;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.user-input input:focus {
+    box-shadow: 0 0 0 2px #00b4d8;
+}
+
+.user-input button {
+    background: #003566;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.user-input button:hover {
+    background: #0077b6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Main Content Styles */
+.main-content {
+    max-width: 1200px;
+    margin: 120px auto 50px;
+    padding: 0 20px;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 60px;
+    color: white;
+}
+
+.hero-section h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-section p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cta-button {
+    background: #00b4d8;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 180, 216, 0.3);
+}
+
+.cta-button:hover {
+    background: #0077b6;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 180, 216, 0.4);
+}
+
+.info-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.info-card h3 {
+    color: #003566;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.info-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.sports-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.sports-section h2 {
+    color: #003566;
+    margin-bottom: 30px;
+    font-size: 32px;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #00b4d8;
+}
+
+.sports-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.facilities, .achievements {
+    padding: 20px;
+}
+
+.facilities h3, .achievements h3 {
+    color: #0077b6;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.facilities ul, .achievements ul {
+    padding-left: 20px;
+}
+
+.facilities li, .achievements li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    color: #444;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .floating-logo {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    
+    .floating-chatbot {
+        width: 90%;
+        right: 5%;
+        bottom: 20px;
+    }
+    
+    .sports-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-section h1 {
+        font-size: 32px;
+    }
+    
+    .info-sections {
+        grid-template-columns: 1fr;
+    }
+}
